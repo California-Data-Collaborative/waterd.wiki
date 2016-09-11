@@ -57,7 +57,7 @@ This model diverges from the # days model insofar as we’re interested not just
 
 Consider just one day’s worth of forecasting. The probability of exceeding supply is already solved above. Now I’m also interested in the expected value of excess demand in million gallons.
 
-diEXx1(X)-x1=x1XP(X)dXx1P(X)dX-x1=1pix1XP(X)dX-x1
+![d_i = E_{X\geq x_1}(X)-x_1 = \frac{\int_{x_1}^\infty X P(X) dX}{\int_{x_1}^\infty P(X)dX-x_1} =\frac{1}{p_i}\int_{x_1}^\infty X P(X) dX-x_1](http://www.sciweavers.org/tex2img.php?eq=d_i%20%3D%20E_%7BX%5Cgeq%20x_1%7D%28X%29-x_1%20%3D%20%5Cfrac%7B%5Cint_%7Bx_1%7D%5E%5Cinfty%20X%20P%28X%29%20dX%7D%7B%5Cint_%7Bx_1%7D%5E%5Cinfty%20P%28X%29dX-x_1%7D%20%3D%5Cfrac%7B1%7D%7Bp_i%7D%5Cint_%7Bx_1%7D%5E%5Cinfty%20X%20P%28X%29%20dX-x_1%0A&bc=White&fc=Black&im=png&fs=12&ff=arev&edit=0)
 
 This differs from the probability of exceeding max supply x1 in the introduction of the multiplier X in the integrand, and in the subtraction of maximum supply. This is the expected value over the error function, which doesn’t have a closed form solution far as I know, so I have to do numerical integration (aka quadrature) in the app. Care has to be taken to normalize by the area under the curve, which is just equal to pi. 
 
