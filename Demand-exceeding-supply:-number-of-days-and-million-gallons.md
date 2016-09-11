@@ -65,5 +65,4 @@ Computing this is reasonably fast for 15 day forecasts, but gets a bit slow for 
 
 Here’s the distribution of total excess demand D in million gallons across multiple days.
 
-DNormali=1Npidi,i=1Npi(1-pi)di2
-
+![D\sim Normal\left(\sum_{i=1}^N p_i d_i,\sum_{i=1}^N p_i(1-p_i)d_i^2\right)](http://www.sciweavers.org/tex2img.php?eq=D%5Csim%20Normal%5Cleft%28%5Csum_%7Bi%3D1%7D%5EN%20p_i%20d_i%2C%5Csum_%7Bi%3D1%7D%5EN%20p_i%281-p_i%29d_i%5E2%5Cright%29&bc=White&fc=Black&im=png&fs=12&ff=arev&edit=0)
