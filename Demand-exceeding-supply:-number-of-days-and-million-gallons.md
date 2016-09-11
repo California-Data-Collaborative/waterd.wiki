@@ -10,13 +10,13 @@ In the extreme, we're 100% certain demand will exceed supply for 0 or more days.
 
 ## Model construction
 
-The toy problem to think about from a statistics textbook perspective is, you're flipping a coin every day in your forecast period. Heads, you've exceeded supply, and tails you haven't. A regular coin is unbiased, so has probability of heads = p_i = 0.5 for every flip i. Our water demand coin is biased with probability p_i equal to the area under the conditional residual curve from positive infinity down to the maximum supply line, and the probability is different every day and it’s almost never exactly 0.5. I assumed normally distributed model errors here, so this was a simple Z-table look-up. Very fast to compute in-app, in real-time. (With a lot more work, it’s possible to relax this normality assumption.)
+The toy problem to think about from a statistics textbook perspective is, you're flipping a coin every day in your forecast period. Heads, you've exceeded supply, and tails you haven't. A regular coin is unbiased, so has probability of heads = <img src="https://latex.codecogs.com/png.latex?\fn_jvn&space;p_1" title="p_1" /> = 0.5 for every flip i. Our water demand coin is biased with probability p_i equal to the area under the conditional residual curve from positive infinity down to the maximum supply line, and the probability is different every day and it’s almost never exactly 0.5. I assumed normally distributed model errors here, so this was a simple Z-table look-up. Very fast to compute in-app, in real-time. (With a lot more work, it’s possible to relax this normality assumption.)
 
-Here’s an illustration of computing p_i for a single day i. The point prediction is equal to mu (μ), which is the mean of the normal distribution. X_1 is the daily maximum RW + storage supply. The area under the curve from X_1 and up is equal to the probability that demand will exceed supply for that day. This is how to compute p_i.
+Here’s an illustration of computing p_i for a single day i. The point prediction is equal to mu (μ), which is the mean of the normal distribution. <img src="https://latex.codecogs.com/png.latex?\fn_jvn&space;X_1" title="X_1" /> is the daily maximum RW + storage supply. The area under the curve from X_1 and up is equal to the probability that demand will exceed supply for that day. This is how to compute <img src="https://latex.codecogs.com/png.latex?\fn_jvn&space;p_1" title="p_1" />.
 
 ![one tailed z score](https://github.com/fwhigh/waterd/blob/master/math_picture/fig-ch06_04_01n.jpg)
 
-Then this has to be done across many days i. If p_i were the same every day, then we could use a Binomial distribution as-is to compute # days demand exceeds supply at any confidence limit. Again, in our context p_i is different for every day i. Solving this in full generality is totally possible numerically, but clunky as far as I can tell:
+Then this has to be done across many days i. If <img src="https://latex.codecogs.com/png.latex?\fn_jvn&space;p_1" title="p_1" /> were the same every day, then we could use a Binomial distribution as-is to compute # days demand exceeds supply at any confidence limit. Again, in our context p_i is different for every day i. Solving this in full generality is totally possible numerically, but clunky as far as I can tell:
 
 http://stats.stackexchange.com/questions/9510/probability-distribution-for-different-probabilities 
 
@@ -26,7 +26,7 @@ The full numerical solution could be done in-app as well, but this likely requir
 
 ## Summary of model and assumptions
 
-For N Bernoulli trials with different success probabilities p_i, for N large and p_i never too small, the distribution of n successes is normal with mean = sum(p_i) and variance sigma^2 = sum(p_i*(1-p_i)).
+For N Bernoulli trials with different success probabilities <img src="https://latex.codecogs.com/png.latex?\fn_jvn&space;p_1" title="p_1" />, for N large and <img src="https://latex.codecogs.com/png.latex?\fn_jvn&space;p_1" title="p_1" /> never too small, the distribution of n successes is normal with mean <img src="https://latex.codecogs.com/png.latex?\fn_jvn&space;\mu = \sum p_1" title="\mu = \sum p_1" /> and variance <img src="https://latex.codecogs.com/png.latex?\fn_jvn&space;\sigma^2 = \sum p_1(p_1-1)" title="\sigma^2 = \sum p_1(p_1-1)" />.
 
 Translating this to the demand and supply forecasting problem:
 * Trial i = day
@@ -38,14 +38,14 @@ Here’s the daily chance of exceeding supply:
 
 <img src="https://latex.codecogs.com/png.latex?\fn_jvn&space;p_i&space;=&space;P(X&space;\geq&space;x_1)&space;=&space;\int_{x_1}^{\infty}&space;P(X)&space;dX" title="p_i = P(X \geq x_1) = \int_{x_1}^{\infty} P(X) dX" />
 
-x1is the max daily supply. Here’s the distribution of n.
+<img src="https://latex.codecogs.com/png.latex?\fn_jvn&space;x_1" title="x_1" /> is the max daily supply. Here’s the distribution of n.
 
 <img src="https://latex.codecogs.com/png.latex?\fn_jvn&space;n&space;\sim&space;Normal\left(\sum_{i=1}^N&space;p_i,\sum_{i=1}^N&space;p_i(1-p_i)\right)" title="n \sim Normal\left(\sum_{i=1}^N p_i,\sum_{i=1}^N p_i(1-p_i)\right)" />
 
 Assumptions made, and ideas on how to make more exact:
 * Model errors in daily forecast values are normally distributed. Can be relaxed by finding another, more accurate distribution, if one exists.
 * Model errors are uncorrelated across days. Can be relaxed by using a covariance matrix when applying the Central Limit Theorem.
-* p_i is never too small. 
+* <img src="https://latex.codecogs.com/png.latex?\fn_jvn&space;p_1" title="p_1" /> is never too small. 
 * N is large enough to apply central limit theorem. 
 Building lookup tables via Monte Carlo is a way to relax most or all of these assumptions. Table construction would happen offline, and data products would be derived from lookups in the app for low latency computations. 
 
