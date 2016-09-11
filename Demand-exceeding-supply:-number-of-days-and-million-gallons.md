@@ -38,11 +38,9 @@ Here’s the daily chance of exceeding supply:
 
 ![p_i = P(X \geq x_1) = \int_{x_1}^{\infty} P(X) dX](http://www.sciweavers.org/tex2img.php?eq=p_i%20%3D%20P%28X%20%5Cgeq%20x_1%29%20%3D%20%5Cint_%7Bx_1%7D%5E%7B%5Cinfty%7D%20P%28X%29%20dX&bc=White&fc=Black&im=png&fs=12&ff=arev&edit=0)
 
-piP(Xx1)=x1P(X)dX
-
 x1is the max daily supply. Here’s the distribution of n.
 
-nNormali=1Npi,i=1Npi(1-pi)
+![n \sim Normal\left(\sum_{i=1}^N p_i,\sum_{i=1}^N p_i(1-p_i)\right)](http://www.sciweavers.org/tex2img.php?eq=n%20%5Csim%20Normal%5Cleft%28%5Csum_%7Bi%3D1%7D%5EN%20p_i%2C%5Csum_%7Bi%3D1%7D%5EN%20p_i%281-p_i%29%5Cright%29%0A&bc=White&fc=Black&im=png&fs=12&ff=arev&edit=0)
 
 Assumptions made, and ideas on how to make more exact:
 * Model errors in daily forecast values are normally distributed. Can be relaxed by finding another, more accurate distribution, if one exists.
