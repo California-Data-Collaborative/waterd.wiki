@@ -36,6 +36,8 @@ Translating this to the demand and supply forecasting problem:
 
 Here’s the daily chance of exceeding supply:
 
+http://mathurl.com/render.cgi?E%20%3D%20mc%20%5E%202%5Cnocache
+
 piP(Xx1)=x1P(X)dX
 
 x1is the max daily supply. Here’s the distribution of n.
