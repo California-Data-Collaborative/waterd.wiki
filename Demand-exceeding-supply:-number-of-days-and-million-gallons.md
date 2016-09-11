@@ -36,7 +36,7 @@ Translating this to the demand and supply forecasting problem:
 
 Here’s the daily chance of exceeding supply:
 
-![eqn](http://mathurl.com/render.cgi?E%20%3D%20mc%20%5E%202%5Cnocache.png)
+![p_i = P(X \geq x_1) = \int_{x_1}^{\infty} P(X) dX](http://www.sciweavers.org/tex2img.php?eq=p_i%20%3D%20P%28X%20%5Cgeq%20x_1%29%20%3D%20%5Cint_%7Bx_1%7D%5E%7B%5Cinfty%7D%20P%28X%29%20dX&bc=White&fc=Black&im=png&fs=12&ff=arev&edit=0)
 
 piP(Xx1)=x1P(X)dX
 
