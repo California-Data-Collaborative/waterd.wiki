@@ -57,7 +57,7 @@ This model diverges from the # days model insofar as we’re interested not just
 
 Consider just one day’s worth of forecasting. The probability of exceeding supply is already solved above. Now I’m also interested in the expected value of excess demand in million gallons.
 
-![d_i = E_{X\geq x_1}(X)-x_1 = \frac{\int_{x_1}^\infty X P(X) dX}{\int_{x_1}^\infty P(X)dX-x_1} =\frac{1}{p_i}\int_{x_1}^\infty X P(X) dX-x_1](http://www.sciweavers.org/tex2img.php?eq=d_i%20%3D%20E_%7BX%5Cgeq%20x_1%7D%28X%29-x_1%20%3D%20%5Cfrac%7B%5Cint_%7Bx_1%7D%5E%5Cinfty%20X%20P%28X%29%20dX%7D%7B%5Cint_%7Bx_1%7D%5E%5Cinfty%20P%28X%29dX-x_1%7D%20%3D%5Cfrac%7B1%7D%7Bp_i%7D%5Cint_%7Bx_1%7D%5E%5Cinfty%20X%20P%28X%29%20dX-x_1%0A&bc=White&fc=Black&im=png&fs=12&ff=arev&edit=0)
+<img src="https://latex.codecogs.com/png.latex?\fn_jvn&space;d_i&space;=&space;E_{X\geq&space;x_1}(X)-x_1&space;=&space;\frac{\int_{x_1}^\infty&space;X&space;P(X)&space;dX}{\int_{x_1}^\infty&space;P(X)dX-x_1}&space;=\frac{1}{p_i}\int_{x_1}^\infty&space;X&space;P(X)&space;dX-x_1" title="d_i = E_{X\geq x_1}(X)-x_1 = \frac{\int_{x_1}^\infty X P(X) dX}{\int_{x_1}^\infty P(X)dX-x_1} =\frac{1}{p_i}\int_{x_1}^\infty X P(X) dX-x_1" />
 
 This differs from the probability of exceeding max supply x1 in the introduction of the multiplier X in the integrand, and in the subtraction of maximum supply. This is the expected value over the error function, which doesn’t have a closed form solution far as I know, so I have to do numerical integration (aka quadrature) in the app. Care has to be taken to normalize by the area under the curve, which is just equal to pi. 
 
@@ -66,5 +66,3 @@ Computing this is reasonably fast for 15 day forecasts, but gets a bit slow for 
 Here’s the distribution of total excess demand D in million gallons across multiple days.
 
 <img src="https://latex.codecogs.com/png.latex?\fn_jvn&space;D\sim&space;Normal\left(\sum_{i=1}^N&space;p_i&space;d_i,\sum_{i=1}^N&space;p_i(1-p_i)d_i^2\right)" title="D\sim Normal\left(\sum_{i=1}^N p_i d_i,\sum_{i=1}^N p_i(1-p_i)d_i^2\right)" />
-
-<img src="http://www.sciweavers.org/tex2img.php?eq=D%5Csim%20Normal%5Cleft%28%5Csum_%7Bi%3D1%7D%5EN%20p_i%20d_i%2C%5Csum_%7Bi%3D1%7D%5EN%20p_i%281-p_i%29d_i%5E2%5Cright%29&bc=White&fc=Black&im=png&fs=12&ff=arev&edit=0" align="center" border="0" alt="D\sim Normal\left(\sum_{i=1}^N p_i d_i,\sum_{i=1}^N p_i(1-p_i)d_i^2\right)" width="317" height="53" />
