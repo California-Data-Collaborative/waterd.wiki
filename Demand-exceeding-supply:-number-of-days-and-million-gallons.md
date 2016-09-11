@@ -26,13 +26,13 @@ The full numerical solution could be done in-app as well, but this likely requir
 
 ## Summary of model and assumptions
 
-For N Bernoulli trials with different success probabilities <img src="https://latex.codecogs.com/png.latex?\fn_jvn&space;p_1" title="p_1" />, for N large and <img src="https://latex.codecogs.com/png.latex?\fn_jvn&space;p_1" title="p_1" /> never too small, the distribution of n successes is normal with mean 
+For N Bernoulli trials with different success probabilities <img src="https://latex.codecogs.com/png.latex?\fn_jvn&space;p_i" title="p_i" />, for N large and <img src="https://latex.codecogs.com/png.latex?\fn_jvn&space;p_i" title="p_i" /> never too small, the distribution of n successes is normal with mean 
 
-<img src="https://latex.codecogs.com/png.latex?\fn_jvn&space;\mu=\sum&space;p_1" title="\mu = \sum p_1" /> 
+<img src="https://latex.codecogs.com/png.latex?\fn_jvn&space;\mu=\sum&space;p_i" title="\mu = \sum p_i" /> 
 
 and variance 
 
-<img src="https://latex.codecogs.com/png.latex?\fn_jvn&space;\sigma^2=\sum&space;p_1(1-p_1)" title="\sigma^2=\sum p_1(1-p_1)" />.
+<img src="https://latex.codecogs.com/png.latex?\fn_jvn&space;\sigma^2=\sum&space;p_i(1-p_i)" title="\sigma^2=\sum p_i(1-p_i)" />.
 
 Translating this to the demand and supply forecasting problem:
 * Trial i = day
