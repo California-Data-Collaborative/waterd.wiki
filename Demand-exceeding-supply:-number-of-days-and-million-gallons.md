@@ -14,7 +14,7 @@ The toy problem to think about from a statistics textbook perspective is, you're
 
 Here’s an illustration of computing p_i for a single day i. The point prediction is equal to mu (μ), which is the mean of the normal distribution. X_1 is the daily maximum RW + storage supply. The area under the curve from X_1 and up is equal to the probability that demand will exceed supply for that day. This is how to compute p_i.
 
-
+![Alt text](/../master/math_picture/contraint_math.PNG?raw=true "Chris's storage math")
 
 Then this has to be done across many days i. If p_i were the same every day, then we could use a Binomial distribution as-is to compute # days demand exceeds supply at any confidence limit. Again, in our context p_i is different for every day i. Solving this in full generality is totally possible numerically, but clunky as far as I can tell:
 
